@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Shi Fu Mi - Pierre Feuille Ciseaux avec design manga explosif">
+    <title>Shi Fu Mi - Manga Battle</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚔️</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="manga.css">
+</head>
+
+<body>
+    <!-- Manga Effects -->
+    <div class="speed-lines" id="speedLines"></div>
+    <div class="impact-burst" id="impactBurst"></div>
+    <div class="onomatopoeia" id="onomatopoeia"></div>
+
+    <div class="background-gradient"></div>
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Tournament UI -->
+    <div class="tournament-container">
+        <div class="round-indicator" id="roundIndicator"></div>
+        <button class="btn btn-secondary" id="tournamentBtn" style="font-size: 0.875rem; padding: 0.5rem 1rem;">🏆
+            Tournoi</button>
+    </div>
+
+    <!-- Stats Toggle -->
+    <button class="stats-toggle" id="statsToggle">📊 STATS</button>
+
+    <!-- Stats Panel -->
+    <div class="stats-panel" id="statsPanel">
+        <h3 style="margin-bottom: 1rem; text-align: center;">Statistiques</h3>
+        <div class="stat-item">
+            <span>Parties jouées:</span>
+            <span class="stat-value" id="statTotalGames">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Victoires:</span>
+            <span class="stat-value" id="statWins">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Défaites:</span>
+            <span class="stat-value" id="statLosses">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Égalités:</span>
+            <span class="stat-value" id="statDraws">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Taux victoire:</span>
+            <span class="stat-value" id="statWinRate">0%</span>
+        </div>
+        <div class="stat-item">
+            <span>Série actuelle:</span>
+            <span class="stat-value" id="statCurrentStreak">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Meilleure série:</span>
+            <span class="stat-value" id="statBestStreak">0</span>
+        </div>
+        <div class="stat-item">
+            <span>Choix favori:</span>
+            <span class="stat-value" id="statMostUsed">-</span>
+        </div>
+        <button class="btn btn-secondary" id="statsReset" style="width: 100%; margin-top: 1rem;">Réinitialiser</button>
+    </div>
+
+    <div class="container">
+        <div class="header-top" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+            <a href="../menu/index.html" class="menu-btn"
+                style="font-size: 0.875rem; font-weight: 600; padding: 0.5rem 1rem; background: rgba(255, 23, 68, 0.2); border: 2px solid #ff1744; border-radius: 0.5rem; color: #ff1744; text-decoration: none; transition: all 0.3s ease;">🏠
+                Menu</a>
+        </div>
+        <header class="game-header">
+            <h1 class="game-title">Shi Fu Mi</h1>
+            <div class="mode-selector">
+                <button class="mode-btn active" data-mode="classic">
+                    <span>🪨 Classic</span>
+                </button>
+                <button class="mode-btn" data-mode="alternative">
+                    <span>💧 Alternatif</span>
+                </button>
+            </div>
+        </header>
+
+        <div class="scoreboard glass-panel">
+            <div class="score-item">
+                <div class="score-label">Vous</div>
+                <div class="score-value" id="playerScore">0</div>
+            </div>
+            <div class="score-divider">-</div>
+            <div class="score-item">
+                <div class="score-label">Ordinateur</div>
+                <div class="score-value" id="computerScore">0</div>
+            </div>
+        </div>
+
+        <div class="battle-arena glass-panel" id="battleArena">
+            <div class="choice-display" id="playerDisplay">
+                <div class="choice-icon">?</div>
+                <div class="choice-label">Vous</div>
+            </div>
+
+            <div class="vs-text">VS</div>
+
+            <div class="choice-display" id="computerDisplay">
+                <div class="choice-icon">?</div>
+                <div class="choice-label">Ordinateur</div>
+            </div>
+
+            <div class="result-message" id="resultMessage"></div>
+        </div>
+
+        <div class="choices-container" id="choicesContainer">
+            <button class="choice-btn" data-choice="rock">
+                <span class="choice-emoji">🪨</span>
+                <span class="choice-name">Pierre</span>
+            </button>
+            <button class="choice-btn" data-choice="paper">
+                <span class="choice-emoji">📄</span>
+                <span class="choice-name">Feuille</span>
+            </button>
+            <button class="choice-btn" data-choice="scissors">
+                <span class="choice-emoji">✂️</span>
+                <span class="choice-name">Ciseaux</span>
+            </button>
+        </div>
+
+        <div class="game-info glass-panel">
+            <p id="gameRules">
+                <strong>Règles Classic :</strong> Pierre bat Ciseaux • Feuille bat Pierre • Ciseaux bat Feuille
+            </p>
+        </div>
+    </div>
+
+    <script src="manga.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
