@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Jouez à 2048 avec une interface moderne. Combinez les tuiles pour atteindre 2048 !">
+    <meta name="description" content="2048 - Jeu de puzzle addictif avec design moderne">
+    <meta name="keywords" content="2048, jeu, puzzle, gratuit">
+    <title>2048 - Puzzle Game</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧘</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&family=Playfair+Display:wght@400;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="zen.css">
+</head>
+
+<body>
+    <div class="background-gradient"></div>
+
+    <div class="container">
+        <div class="header-top" style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+            <a href="../menu/index.html" class="menu-btn"
+                style="font-size: 0.875rem; font-weight: 600; padding: 0.5rem 1rem; background: rgba(184, 197, 176, 0.2); border: 2px solid #b8c5b0; border-radius: 0.5rem; color: #b8c5b0; text-decoration: none; transition: all 0.3s ease;">🏠
+                Menu</a>
+        </div>
+        <header class="game-header">
+            <div class="title-section">
+                <h1 class="game-title">2048</h1>
+                <p class="game-subtitle">Combinez les tuiles pour atteindre 2048 !</p>
+            </div>
+
+            <div class="scores-section">
+                <div class="score-container glass-panel">
+                    <div class="score-label">Score</div>
+                    <div class="score-value" id="score">0</div>
+                </div>
+                <div class="score-container glass-panel">
+                    <div class="score-label">Meilleur</div>
+                    <div class="score-value" id="bestScore">0</div>
+                </div>
+                <div class="highest-tile-container glass-panel">
+                    <div class="highest-tile-label">Tuile Max</div>
+                    <div class="highest-tile-value" id="highestTile">2</div>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-controls">
+            <button class="btn btn-primary" id="newGameBtn">
+                <span>Nouveau Jeu</span>
+                <div class="btn-glow"></div>
+            </button>
+            <button class="btn btn-secondary" id="undoBtn" disabled>
+                <span>Annuler</span>
+            </button>
+        </div>
+
+        <div class="game-container glass-panel">
+            <div class="grid-container" id="gridContainer">
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+            </div>
+
+            <div class="tile-container" id="tileContainer"></div>
+
+            <div class="game-message" id="gameMessage">
+                <div class="message-content">
+                    <h2 id="messageTitle">Victoire !</h2>
+                    <p id="messageText">Vous avez atteint 2048 !</p>
+                    <div class="message-buttons">
+                        <button class="btn btn-primary" id="continueBtn">
+                            <span>Continuer</span>
+                            <div class="btn-glow"></div>
+                        </button>
+                        <button class="btn btn-secondary" id="retryBtn">
+                            <span>Rejouer</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions glass-panel">
+            <p><strong>Comment jouer :</strong> Utilisez les <kbd>flèches</kbd> du clavier ou <strong>glissez</strong>
+                pour déplacer les tuiles. Les tuiles avec le même nombre fusionnent en une seule !</p>
+        </div>
+    </div>
+
+    <!-- Zen Message -->
+    <div class="zen-message" id="zenMessage">
+        <p class="zen-message-text" id="zenMessageText"></p>
+    </div>
+
+    <script src="zen.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>
