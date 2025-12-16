@@ -4,136 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Game Arcade - Collection de jeux modernes avec designs uniques">
-    <title>Game Arcade - Menu Principal</title>
-
+    <meta name="description" content="Biblio Jeux - Une collection premium">
+    <title>Biblio Jeux</title>
+    
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800;900&display=swap"
-        rel="stylesheet">
-
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-    <div class="background-gradient"></div>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">BIBLIO JEUX</div>
+        <ul class="nav-links">
+            <li class="active">Accueil</li>
+            <li>Séries</li>
+            <li>Films</li>
+            <li>Nouveautés</li>
+            <li>Ma liste</li>
+        </ul>
+        <div class="nav-actions">
+            <span class="search-icon">🔍</span>
+            <span class="user-avatar">👤</span>
+        </div>
+    </nav>
 
-    <div class="container">
-        <header class="main-header">
-            <h1 class="arcade-title">🎮 GAME ARCADE</h1>
-            <p class="arcade-subtitle">Collection de jeux modernes avec designs uniques</p>
-        </header>
+    <!-- Hero Section (Featured Game: Chess) -->
+    <header class="hero">
+        <div class="hero-bg" style="background-image: url('images/chess.png');"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-badge">N° 1 EN FRANCE AUJOURD'HUI</div>
+            <h1 class="hero-title">Échecs Modernes</h1>
+            <p class="hero-description">
+                Plongez dans l'affrontement ultime. Une intelligence artificielle redoutable, un design de verre époustouflant.
+                Le jeu des rois, réinventé pour l'ère moderne.
+            </p>
+            <div class="hero-buttons">
+                <a href="../chess/index.html" class="btn btn-primary">▶ Lecture</a>
+                <button class="btn btn-secondary">ℹ Plus d'infos</button>
+            </div>
+        </div>
+    </header>
 
-        <main>
-            <!-- Games Section -->
-            <section class="games-section">
-                <h2 class="section-title">Jeux Disponibles</h2>
-                <div class="games-grid">
-                    <!-- Tetris Card -->
-                    <a href="../tetris/index.html" class="game-card available" data-theme="cyberpunk">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">🎮</div>
-                            <h3 class="game-title">Tetris</h3>
-                            <p class="game-description">Expérience cyberpunk néon avec combos explosifs</p>
-                            <div class="theme-badge cyberpunk">Cyberpunk Néon</div>
-                            <div class="features">
-                                <span class="feature">⚡ Combos x5</span>
-                                <span class="feature">🎯 Mode Zen</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
+    <main class="content-rows">
+        
+        <!-- Row: Les Classiques -->
+        <section class="category-row">
+            <h2 class="row-title">Les Classiques de l'Arcade</h2>
+            <div class="row-slider">
+                
+                <!-- Card: Tetris -->
+                <a href="../tetris/index.html" class="game-card">
+                    <img src="images/tetris.png" alt="Tetris">
+                    <div class="card-info">
+                        <h3>Tetris Cyberpunk</h3>
+                        <p>Géométrie Néon</p>
+                    </div>
+                </a>
 
-                    <!-- 2048 Card -->
-                    <a href="../2048/index.html" class="game-card available" data-theme="zen">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">🧘</div>
-                            <h3 class="game-title">2048</h3>
-                            <p class="game-description">Puzzle zen minimaliste avec undo et mode infini</p>
-                            <div class="theme-badge zen">Zen Minimaliste</div>
-                            <div class="features">
-                                <span class="feature">🔄 Undo</span>
-                                <span class="feature">♾️ Mode Infini</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
+                <!-- Card: Pacman -->
+                <a href="../pacman/index.html" class="game-card">
+                    <img src="images/pacman.png" alt="Pacman">
+                    <div class="card-info">
+                        <h3>Pacman Vaporwave</h3>
+                        <p>Labyrinthe Rétro</p>
+                    </div>
+                </a>
 
-                    <!-- Shi Fu Mi Card -->
-                    <a href="../shifumi/index.html" class="game-card available" data-theme="manga">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">⚔️</div>
-                            <h3 class="game-title">Shi Fu Mi</h3>
-                            <p class="game-description">Bataille manga explosive avec tournois et stats</p>
-                            <div class="theme-badge manga">Manga Explosif</div>
-                            <div class="features">
-                                <span class="feature">🏆 Tournoi</span>
-                                <span class="feature">📊 Stats</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
+                <!-- Card: Snake -->
+                <a href="../snake/index.html" class="game-card">
+                    <img src="images/snake.png" alt="Snake">
+                    <div class="card-info">
+                        <h3>Snake Néon</h3>
+                        <p>Vitesse Lumière</p>
+                    </div>
+                </a>
+                
+            </div>
+        </section>
 
-                    <!-- Snake Card (Available) -->
-                    <a href="../snake/index.html" class="game-card available" data-theme="retro">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">🐍</div>
-                            <h3 class="game-title">Snake</h3>
-                            <p class="game-description">Arcade rétro avec néons et power-ups</p>
-                            <div class="theme-badge retro">Néon Rétro</div>
-                            <div class="features">
-                                <span class="feature">� 4 Modes</span>
-                                <span class="feature">⚡ Power-ups</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
+        <!-- Row: Stratégie & Réflexion -->
+        <section class="category-row">
+            <h2 class="row-title">Stratégie & Réflexion</h2>
+            <div class="row-slider">
 
-                    <!-- Pacman Card (Available) -->
-                    <a href="../pacman/index.html" class="game-card available" data-theme="arcade">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">👾</div>
-                            <h3 class="game-title">Pacman</h3>
-                            <p class="game-description">Arcade classique avec IA avancée</p>
-                            <div class="theme-badge arcade">Néon Arcade</div>
-                            <div class="features">
-                                <span class="feature">👻 4 Ghost AI</span>
-                                <span class="feature">� Modes</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
+                <!-- Card: Chess (Again/Different context) -->
+                <a href="../chess/index.html" class="game-card">
+                    <img src="images/chess.png" alt="Chess">
+                    <div class="card-info">
+                        <h3>Échecs</h3>
+                        <p>Le Duel Ultime</p>
+                    </div>
+                </a>
 
-                    <!-- Chess Card (Available) -->
-                    <a href="../chess/index.html" class="game-card available" data-theme="elegant">
-                        <div class="card-glow"></div>
-                        <div class="card-content">
-                            <div class="game-icon">♟️</div>
-                            <h3 class="game-title">Chess</h3>
-                            <p class="game-description">Échecs modernes avec toutes les règles officielles</p>
-                            <div class="theme-badge elegant">Modern Dark</div>
-                            <div class="features">
-                                <span class="feature">♟️ Toutes règles</span>
-                                <span class="feature">🎮 Drag & Drop</span>
-                            </div>
-                            <div class="status-badge available">✅ Disponible</div>
-                        </div>
-                    </a>
-                </div>
-            </section>
+                <!-- Card: 2048 -->
+                <a href="../2048/index.html" class="game-card">
+                    <img src="images/2048.png" alt="2048">
+                    <div class="card-info">
+                        <h3>2048 Zen</h3>
+                        <p>Puzzle Mathématique</p>
+                    </div>
+                </a>
 
+            </div>
+        </section>
 
-        </main>
+        <!-- Row: Action Rapide -->
+        <section class="category-row">
+            <h2 class="row-title">Action Rapide</h2>
+            <div class="row-slider">
 
-        <footer class="main-footer">
-            <p>Créé avec ❤️ - Tous les jeux suivent les principes SOLID</p>
-        </footer>
-    </div>
+                <!-- Card: ShiFuMi -->
+                <a href="../shifumi/index.html" class="game-card">
+                    <img src="images/shifumi.png" alt="ShiFuMi">
+                    <div class="card-info">
+                        <h3>Shi Fu Mi</h3>
+                        <p>Combat Manga</p>
+                    </div>
+                </a>
+
+                <!-- Reuse other cards to fill row -->
+                <a href="../snake/index.html" class="game-card">
+                    <img src="images/snake.png" alt="Snake">
+                    <div class="card-info">
+                        <h3>Snake</h3>
+                        <p>Survie</p>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Biblio Jeux © 2025 - Plateforme de démonstration</p>
+    </footer>
+
 </body>
-
 </html>
