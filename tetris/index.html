@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description"
+        content="Jouez à Tetris avec une interface moderne et attrayante. Jeu classique avec effets visuels époustouflants.">
+    <meta name="keywords" content="tetris, jeu, puzzle, arcade, gratuit">
+    <title>Tetris - Jeu Classique Moderne</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎮</text></svg>">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="cyberpunk.css">
+</head>
+
+<body>
+    <!-- Scanline Overlay -->
+    <div class="scanline-overlay"></div>
+
+    <!-- Glitch Effect Container -->
+    <div class="glitch-container" id="glitchContainer"></div>
+
+    <!-- Animated Background -->
+    <div class="background-gradient"></div>
+
+    <!-- Particle Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Main Container -->
+    <div class="container">
+        <div class="header-top">
+            <a href="../menu/index.html" class="menu-btn" title="Retour au menu">🏠 Menu</a>
+        </div>
+
+        <!-- Start Screen -->
+        <div id="startScreen" class="screen active">
+            <div class="glass-panel start-panel">
+                <h1 class="game-title">
+                    <span class="title-letter" style="--delay: 0">T</span>
+                    <span class="title-letter" style="--delay: 1">E</span>
+                    <span class="title-letter" style="--delay: 2">T</span>
+                    <span class="title-letter" style="--delay: 3">R</span>
+                    <span class="title-letter" style="--delay: 4">I</span>
+                    <span class="title-letter" style="--delay: 5">S</span>
+                </h1>
+
+                <div class="high-score-display">
+                    <span class="label">Meilleur Score</span>
+                    <span class="value" id="highScoreDisplay">0</span>
+                </div>
+
+                <button class="btn btn-primary" id="startButton">
+                    <span>Commencer</span>
+                    <div class="btn-glow"></div>
+                </button>
+
+                <div class="controls-info">
+                    <h3>Contrôles</h3>
+                    <div class="controls-grid">
+                        <div class="control-item">
+                            <kbd>←→</kbd>
+                            <span>Déplacer</span>
+                        </div>
+                        <div class="control-item">
+                            <kbd>↑</kbd>
+                            <span>Rotation</span>
+                        </div>
+                        <div class="control-item">
+                            <kbd>↓</kbd>
+                            <span>Descente rapide</span>
+                        </div>
+                        <div class="control-item">
+                            <kbd>Space</kbd>
+                            <span>Chute instantanée</span>
+                        </div>
+                        <div class="control-item">
+                            <kbd>C</kbd>
+                            <span>Réserver</span>
+                        </div>
+                        <div class="control-item">
+                            <kbd>P</kbd>
+                            <span>Pause</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <!-- Mode Selector -->
+            <div class="mode-selector-container">
+                <button class="mode-btn active" data-mode="classic">
+                    <span>⚡ Classic</span>
+                </button>
+                <button class="mode-btn" data-mode="zen">
+                    <span>🧘 Zen</span>
+                </button>
+            </div>
+
+            <!-- Combo Counter -->
+            <div class="combo-counter" id="comboCounter">
+                <div class="combo-label">COMBO</div>
+                <div class="combo-value" id="comboValue">0</div>
+                <div class="combo-multiplier" id="comboMultiplier">x1</div>
+            </div>
+
+            <div class="game-layout">
+                <!-- Left Panel - Hold & Stats -->
+                <div class="side-panel left-panel">
+                    <div class="glass-panel panel-section">
+                        <h3 class="panel-title">Réservé</h3>
+                        <canvas id="holdCanvas" width="120" height="120"></canvas>
+                    </div>
+
+                    <div class="glass-panel panel-section stats-section">
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center - Game Board -->
+            <div class="game-board-container">
+                <div class="glass-panel game-panel">
+                    <canvas id="gameCanvas" width="300" height="600"></canvas>
+                    <div id="pauseOverlay" class="overlay">
+                        <div class="overlay-content">
+                            <h2>Pause</h2>
+                            <p>Appuyez sur <kbd>P</kbd> pour continuer</p>
+                        </div>
+                    </div>
+                    <div id="gameOverOverlay" class="overlay">
+                        <div class="overlay-content">
+                            <h2>Game Over</h2>
+                            <div class="final-score">
+                                <span class="label">Score Final</span>
+                                <span class="value" id="finalScore">0</span>
+                            </div>
+                            <button class="btn btn-primary" id="restartButton">
+                                <span>Rejouer</span>
+                                <div class="btn-glow"></div>
+                            </button>
+                            <button class="btn btn-secondary" id="menuButton">
+                                <span>Menu</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Next Pieces -->
+            <div class="side-panel right-panel">
+                <div class="glass-panel panel-section">
+                    <h3 class="panel-title">Suivant</h3>
+                    <canvas id="nextCanvas" width="120" height="120"></canvas>
+                </div>
+
+                <div class="glass-panel panel-section">
+                    <button class="btn btn-secondary btn-small" id="pauseButton">
+                        <span>Pause</span>
+                    </button>
+                    <button class="btn btn-secondary btn-small" id="quitButton">
+                        <span>Quitter</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Touch Controls -->
+        <div class="mobile-controls">
+            <div class="control-row">
+                <button class="touch-btn" id="rotateBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2" />
+                    </svg>
+                </button>
+                <button class="touch-btn" id="holdBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="18" height="18" rx="2" />
+                        <path d="M9 9h6v6H9z" />
+                    </svg>
+                </button>
+            </div>
+            <div class="control-row">
+                <button class="touch-btn" id="leftBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M15 18l-6-6 6-6" />
+                    </svg>
+                </button>
+                <button class="touch-btn" id="downBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M18 9l-6 6-6-6" />
+                    </svg>
+                </button>
+                <button class="touch-btn" id="rightBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 18l6-6-6-6" />
+                    </svg>
+                </button>
+                <button class="touch-btn" id="dropBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="effects.js"></script>
+    <script src="cyberpunk.js"></script>
+    <script src="game.js"></script>
+</body>
+
+</html>

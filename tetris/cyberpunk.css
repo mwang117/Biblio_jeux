@@ -1,0 +1,197 @@
+/* ===== CYBERPUNK EFFECTS ===== */
+
+/* Scanline Overlay */
+.scanline-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg,
+            rgba(0, 255, 255, 0.03) 0px,
+            transparent 1px,
+            transparent 2px,
+            rgba(0, 255, 255, 0.03) 3px);
+    pointer-events: none;
+    z-index: 1000;
+    animation: scanlineMove 8s linear infinite;
+}
+
+@keyframes scanlineMove {
+    0% {
+        transform: translateY(0);
+    }
+
+    100% {
+        transform: translateY(100px);
+    }
+}
+
+/* Glitch Effect Container */
+.glitch-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.1s;
+}
+
+.glitch-container.active {
+    opacity: 1;
+    animation: glitchFlash 0.3s ease;
+}
+
+@keyframes glitchFlash {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    10%,
+    30%,
+    50% {
+        opacity: 1;
+        background: rgba(255, 0, 110, 0.1);
+    }
+
+    20%,
+    40% {
+        opacity: 0.5;
+        background: rgba(0, 255, 255, 0.1);
+    }
+}
+
+/* Mode Selector */
+.mode-selector-container {
+    position: absolute;
+    top: var(--spacing-md);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: var(--spacing-sm);
+    z-index: 10;
+}
+
+.mode-btn {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.mode-btn:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+.mode-btn.active {
+    background: rgba(0, 255, 255, 0.1);
+    border-color: var(--neon-cyan);
+    color: var(--neon-cyan);
+    box-shadow:
+        0 0 20px rgba(0, 255, 255, 0.4),
+        inset 0 0 20px rgba(0, 255, 255, 0.1);
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* Combo Counter */
+.combo-counter {
+    position: absolute;
+    top: calc(var(--spacing-xl) + 60px);
+    right: var(--spacing-xl);
+    background: var(--glass-bg);
+    border: 2px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-md);
+    text-align: center;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all var(--transition-normal);
+    z-index: 10;
+}
+
+.combo-counter.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.combo-counter.pulse {
+    animation: comboPulse 0.3s ease;
+}
+
+@keyframes comboPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.combo-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-xs);
+}
+
+.combo-value {
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--neon-cyan);
+    text-shadow:
+        0 0 10px var(--neon-cyan),
+        0 0 20px var(--neon-cyan),
+        0 0 30px var(--neon-cyan);
+    line-height: 1;
+    margin-bottom: var(--spacing-xs);
+}
+
+.combo-multiplier {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--neon-magenta);
+    text-shadow:
+        0 0 10px var(--neon-magenta),
+        0 0 20px var(--neon-magenta);
+}
+
+/* Mobile Adjustments for Cyberpunk Elements */
+@media (max-width: 768px) {
+    .mode-selector-container {
+        top: var(--spacing-sm);
+    }
+
+    .combo-counter {
+        top: auto;
+        bottom: calc(var(--spacing-xl) * 4);
+        right: var(--spacing-sm);
+        padding: var(--spacing-sm);
+    }
+
+    .combo-value {
+        font-size: 2rem;
+    }
+
+    .combo-multiplier {
+        font-size: 1rem;
+    }
+}
