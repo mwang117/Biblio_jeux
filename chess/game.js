@@ -1,4 +1,4 @@
-// Chess Game - Complete Implementation
+// Jeu d'Échecs - Implémentation Complète
 console.log('Chess game loading...');
 
 const PIECES = {
@@ -23,14 +23,14 @@ class ChessGame {
         this.capturedPieces = { white: [], black: [] };
         this.gameOver = false;
 
-        // Special moves tracking
+        // Suivi des mouvements spéciaux
         this.canCastle = {
             white: { kingside: true, queenside: true },
             black: { kingside: true, queenside: true }
         };
         this.enPassantTarget = null;
 
-        // AI settings
+        // Paramètres de l'IA
         this.gameMode = 'ai-medium';
         this.aiThinking = false;
 
@@ -238,7 +238,7 @@ class ChessGame {
         this.currentPlayer = this.currentPlayer === 'white' ? 'black' : 'white';
         this.selectedSquare = null;
 
-        // Check for checkmate/stalemate
+        // Vérification Echec et Mat / Pat
         if (this.isCheckmate(this.currentPlayer)) {
             this.gameOver = true;
             const winner = this.currentPlayer === 'white' ? 'Noir' : 'Blanc';
@@ -252,7 +252,7 @@ class ChessGame {
 
         this.renderBoard();
 
-        // Trigger AI move if it's AI's turn
+        // Déclenche l'IA si c'est son tour
         console.log('Move complete. Player:', this.currentPlayer, 'Mode:', this.gameMode, 'GameOver:', this.gameOver);
         if (this.gameMode !== 'pvp' && this.currentPlayer === 'black' && !this.gameOver) {
             console.log('Triggering AI move in 100ms...');
@@ -296,11 +296,11 @@ class ChessGame {
 
         let moves = this.getPossibleMoves(row, col, piece);
 
-        // Determine piece owner
+        // Déterminer le propriétaire de la pièce
         const isWhite = '♔♕♖♗♘♙'.includes(piece);
         const pieceOwner = isWhite ? 'white' : 'black';
 
-        // Filter out moves that leave king in check
+        // Filtrer les coups mettant le roi en échec
         moves = moves.filter(([toRow, toCol]) => {
             const originalPiece = this.board[toRow][toCol];
             this.board[toRow][toCol] = piece;
@@ -739,7 +739,7 @@ class ChessGame {
     }
 }
 
-// Initialize game when DOM is loaded
+// Initialise le jeu quand le DOM est chargé
 if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', () => {
         new ChessGame();

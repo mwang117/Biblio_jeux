@@ -77,7 +77,7 @@ class Game {
         this.frightened = false;
         this.frightenedTimer = 0;
 
-        // INNOVATIONS
+        // NOUVEAUTÉS
         this.portals = [
             { x: 1, y: 15, targetX: 26, targetY: 15, color: '#00f5ff' },
             { x: 26, y: 15, targetX: 1, targetY: 15, color: '#00f5ff' }
@@ -96,8 +96,8 @@ class Game {
         this.fruits = [];
         this.fruitSpawnTimer = 0;
 
-        // Animation states
-        this.animationState = 'none'; // none, death, victory, ghost_eaten
+        // États d'animation
+        this.animationState = 'none'; // none, death, victory, ghost_eaten (aucun, mort, victoire, nfantome_mange)
         this.animationTimer = 0;
         this.deathFrame = 0;
         this.scorePopups = []; // {x, y, score, timer}
