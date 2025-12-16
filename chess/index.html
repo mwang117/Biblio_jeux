@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess - Jeu d'Échecs</title>
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>♟️</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="background"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <a href="../menu/index.html" class="menu-btn">🏠 MENU</a>
+            </div>
+            <h1 class="title">♟️ Chess</h1>
+            <p class="subtitle">Jeu d'Échecs Moderne</p>
+        </header>
+
+        <!-- Game Container -->
+        <div class="game-container">
+            <!-- Sidebar Left: Captured Pieces & Info -->
+            <aside class="sidebar sidebar-left">
+                <div class="panel captured-panel">
+                    <h3>Pièces Capturées</h3>
+                    <div class="captured-pieces">
+                        <div class="captured-white" id="capturedWhite"></div>
+                        <div class="captured-black" id="capturedBlack"></div>
+                    </div>
+                </div>
+
+                <div class="panel game-info">
+                    <h3>Info</h3>
+                    <div class="info-item">
+                        <span>Mode:</span>
+                        <select id="gameMode" class="mode-select">
+                            <option value="pvp">Joueur vs Joueur</option>
+                            <option value="ai-easy">IA Facile</option>
+                            <option value="ai-medium" selected>IA Moyen</option>
+                            <option value="ai-hard">IA Difficile</option>
+                        </select>
+                    </div>
+                    <div class="info-item">
+                        <span>Tour:</span>
+                        <span id="currentTurn" class="turn-indicator">Blanc</span>
+                    </div>
+                    <div class="info-item">
+                        <span>Statut:</span>
+                        <span id="gameStatus">En cours</span>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Chessboard -->
+            <main class="board-container">
+                <div class="board-wrapper">
+                    <div id="chessboard" class="chessboard"></div>
+                </div>
+
+                <div class="controls">
+                    <button class="btn btn-primary" id="newGameBtn">Nouvelle Partie</button>
+                    <button class="btn btn-secondary" id="undoBtn">Annuler</button>
+                    <button class="btn btn-danger" id="resignBtn">Abandonner</button>
+                </div>
+            </main>
+
+            <!-- Sidebar Right: Move History -->
+            <aside class="sidebar sidebar-right">
+                <div class="panel history-panel">
+                    <h3>Historique</h3>
+                    <div id="moveHistory" class="move-history"></div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Promotion Modal -->
+    <div id="promotionModal" class="modal">
+        <div class="modal-content">
+            <h2>Promotion du Pion</h2>
+            <p>Choisissez une pièce :</p>
+            <div class="promotion-choices" id="promotionChoices"></div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
